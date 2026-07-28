@@ -84,7 +84,7 @@
 -sudo systemctl status ssh     (is the SSH server running?)
  -![alt text](<Screenshot From 2026-07-26 09-15-06.png>)
 -sudo systemctl enable --now ssh   (enable it)
- -What happens internally?
+-What happens internally?
         -DNS resolves hostname.
         -TCP connection to port 22
         -SSH key exchange
@@ -92,6 +92,55 @@
         -Encrypted terminal session starts.
 -sudo apt install openssh-server -y (to install ssh)
 
+## curl(Client URL)
+-It is a command-line tool used to transfer data to or from a server using protocols like:
+    -HTTP
+    -HTTPS
+    -FTP
+    -SFTP
+    -SMTP
+    -IMAP
+    -LDAP
+    -and many more
 
+-Why use it?
+    -Suppose your Express backend is running on:
+    -http://localhost:3000
+    -Instead of opening a browser, you can test it directly.
+    -curl http://localhost:3000
+-Internal working of curl
+    -curl
+    -DNS Lookup
+    -Get Google's IP
+    -TCP Connection (Port 443)
+    -TLS Handshake
+    -HTTPS GET Request
+    -Google Server
+    -HTTP Response
+    -Display Response
 
+## nslookup (Name Server Lookup)
+-Its purpose is to query DNS servers and resolve domain names into IP addresses (and vice versa for reverse lookups).
 
+-Why do we use nslookup
+    -Humans remember names:
+    -google.com
+    -Computers communicate using IP addresses:
+    -142.250.x.x
+    -nslookup asks a DNS server:
+    -"What IP address belongs to this domain?"
+-Internal working
+    -nslookup google.com
+    -nslookup
+    -DNS Query
+    -Configured DNS Server
+    -Search DNS Records
+    -Return IP Address
+    -Display Result
+-nslookup google.com
+    -Meaning:
+    -Server → DNS server that answered your query.
+    -Address → The DNS server's IP address.
+    -Name → Domain name you looked up.
+    -Address → IP address of that domain.
+![alt text](nslookup.png)
