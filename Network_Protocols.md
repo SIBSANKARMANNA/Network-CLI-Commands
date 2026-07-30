@@ -23,6 +23,15 @@
 
 ## Download a WebPage
 -wget webpage address   (https://example.com)
+-wget https://github.com/git/git/blob/master/README.md
+
+-Internal Working:
+    -DNS Lookup
+    -Find Server IP
+    -TCP connection
+    -HTTP get request
+    -receive file data
+    -write to disk
 
 
 ## Test Rechability && Latency
@@ -131,7 +140,6 @@
     -"What IP address belongs to this domain?"
 -Internal working
     -nslookup google.com
-    -nslookup
     -DNS Query
     -Configured DNS Server
     -Search DNS Records
