@@ -4,14 +4,20 @@
 
 
 ## Know your IP address
+-displays all ip addresses assigned to the system
 -hostname -I
 -![alt text](hostname.png)
 
 
 ## Display listening Ports and which processes owns the Ports
 -ss -tuln
+ -Displays all listening TCP and UDP ports without resolving
+hostnames.
  -![alt text](<Screenshot From 2026-07-26 09-09-12.png>)
 -sudo ss -tulpn
+ -Displays all listening TCP and UDP sockets along with the process
+name and PID
+using each port
  -![alt text](<Screenshot From 2026-07-26 09-09-28.png>)
 -Breakdown of the flags:
     -t — TCP sockets
@@ -22,6 +28,8 @@
 
 
 ## Download a WebPage
+-Downloads files from the internet using protocols such as HTTP, HTTPS, or
+FTP.(DNS,TCP,HTTP)
 -wget webpage address   (https://example.com)
 -wget https://github.com/git/git/blob/master/README.md
 
