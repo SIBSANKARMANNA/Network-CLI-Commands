@@ -1,162 +1,323 @@
+## 🌐 Network Commands
 
-### Network Commands
--Network commands are specialized text-based instructions you enter into your system’s command-line interface to diagnose, configure and troubleshoot network connections. These powerful tools give you direct access to networking functions without navigating through graphical interfaces.
+Network commands are specialized text-based instructions entered into the command-line interface to diagnose, configure, and troubleshoot network connections. These powerful tools provide direct access to networking functions without navigating graphical interfaces.
 
+---
 
-## Know your IP address
--displays all ip addresses assigned to the system
--hostname -I
--![alt text](hostname.png)
+## Know Your IP Address
 
+Displays all IP addresses assigned to the system.
 
-## Display listening Ports and which processes owns the Ports
--ss -tuln
- -Displays all listening TCP and UDP ports without resolving
-hostnames.
- -![alt text](<Screenshot From 2026-07-26 09-09-12.png>)
--sudo ss -tulpn
- -Displays all listening TCP and UDP sockets along with the process
-name and PID
-using each port
- -![alt text](<Screenshot From 2026-07-26 09-09-28.png>)
--Breakdown of the flags:
-    -t — TCP sockets
-    -u — UDP sockets
-    -l — only listening sockets (not established connections)
-    -p — show the process (PID/name) using the socket — requires sudo
-    -n — show numeric ports instead of resolving service names (faster, avoids DNS lookups)
+### Command
 
+```bash
+hostname -I
+```
 
-## Download a WebPage
--Downloads files from the internet using protocols such as HTTP, HTTPS, or
-FTP.(DNS,TCP,HTTP)
--wget webpage address   (https://example.com)
--wget https://github.com/git/git/blob/master/README.md
+### Screenshot
 
--Internal Working:
-    -DNS Lookup
-    -Find Server IP
-    -TCP connection
-    -HTTP get request
-    -receive file data
-    -write to disk
+![Hostname Output](hostname.png)
 
+---
 
-## Test Rechability && Latency
--ping sends ICMP Echo Request packets to a target host and waits for Echo Reply packets. It tells you three things: is the host reachable, how long does a round trip take (latency), and is any traffic being lost (packet loss).
+## Display Listening Ports and Their Processes
 
--ping google.com (ping continuously (Ctrl+C to stop))
-    -![alt text](<Screenshot From 2026-07-26 09-11-00.png>)
-    -icmp_seq — sequence number of the packet
-    -ttl=116 — Time To Live remaining when the packet arrived
-    -time=9.13 ms — round-trip latency for that packet.
-    -0% packet loss — every packet sent got a reply
-    the connection is stable.
-    -rtt min/avg/max/mdev — summary statistics: minimum, average, maximum round-trip time
-    -64 bytes (Size of the reply packet)
+### Show All Listening TCP & UDP Ports
 
+```bash
+ss -tuln
+```
 
--ping -c 5 google.com  (send exactly 5 packets then stop)
--ping -i 2 google.com  (wait 2 seconds between packets)
+Displays all listening TCP and UDP ports without resolving hostnames.
 
-## Show && Configure Network Interfaces
--ifconfig displays and configures the kernel's network interfaces — their IP addresses, MAC addresses, MTU, and traffic statistics (packets/bytes sent and received, errors, drops).
+![Listening Ports](Screenshot%20From%202026-07-26%2009-09-12.png)
 
+### Show Listening Ports with Process Name & PID
 
--ifconfig                     (show all active interfaces)
- -![alt text](<Screenshot From 2026-07-26 09-13-33.png>)
+```bash
+sudo ss -tulpn
+```
 
-# Reading your output
--wlp4s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
-        inet 192.168.1.5  netmask 255.255.255.0  broadcast 192.168.1.255
-        ether e8:d0:fc:8c:e3:ff
--wlp4s0 — your Wi-Fi interface (predictable naming: wl = wireless, p4s0 = PCI bus location).
--inet 192.168.1.5 — your device's IPv4 address on the local network.
--ether e8:d0:fc:8c:e3:ff — the interface's MAC (hardware) address.
--RUNNING — the interface is up and has carrier (physically connected/associated).
--RX packets (Packets received)
--TX packets (Packets transmitted)
--MTU (Maximum Transmission Unit)
-# Other interfaces seen in your output:
+Displays all listening TCP and UDP sockets along with the process name and PID using each port.
 
--lo — the loopback interface (127.0.0.1), used for the machine to talk to itself.
--docker0 / br-xxxxxxxx — virtual bridges created by Docker for container networking. Not your real network.
--enp3s0 — your wired Ethernet port, currently down (no inet line = not connected).
+![Listening Ports with Process](Screenshot%20From%202026-07-26%2009-09-28.png)
 
+### Flag Breakdown
 
+| Flag | Description |
+|------|-------------|
+| `-t` | Show TCP sockets |
+| `-u` | Show UDP sockets |
+| `-l` | Show only listening sockets |
+| `-p` | Display process name and PID (requires `sudo`) |
+| `-n` | Show numeric ports instead of resolving service names |
 
--ifconfig -a                  (show all interfaces, including down ones)
--ifconfig wlp4s0   
- -Screenshot From 2026-07-26 09-13-45.png            (show only one interface)
--sudo ifconfig wlp4s0 down     (disable an interface)
--sudo ifconfig wlp4s0 up       (enable an interface)
+---
 
+## Download a Web Page
 
+`wget` downloads files from the Internet using protocols such as HTTP, HTTPS, or FTP.
 
-## Secure Remote Login
--ssh (Secure Shell) opens an encrypted connection to a remote machine, letting you get a command-line session on it, run commands remotely.
+### Syntax
 
--ssh username@192.168.1.10                (connect to a remote machine)
--ssh user@host "df -h"                     (run a single remote command and exit)
--sudo systemctl status ssh     (is the SSH server running?)
- -![alt text](<Screenshot From 2026-07-26 09-15-06.png>)
--sudo systemctl enable --now ssh   (enable it)
--What happens internally?
-        -DNS resolves hostname.
-        -TCP connection to port 22
-        -SSH key exchange
-        -Authentication
-        -Encrypted terminal session starts.
--sudo apt install openssh-server -y (to install ssh)
+```bash
+wget <webpage-url>
+```
 
-## curl(Client URL)
--It is a command-line tool used to transfer data to or from a server using protocols like:
-    -HTTP
-    -HTTPS
-    -FTP
-    -SFTP
-    -SMTP
-    -IMAP
-    -LDAP
-    -and many more
+### Example
 
--Why use it?
-    -Suppose your Express backend is running on:
-    -http://localhost:3000
-    -Instead of opening a browser, you can test it directly.
-    -curl http://localhost:3000
--Internal working of curl
-    -curl
-    -DNS Lookup
-    -Get Google's IP
-    -TCP Connection (Port 443)
-    -TLS Handshake
-    -HTTPS GET Request
-    -Google Server
-    -HTTP Response
-    -Display Response
+```bash
+wget https://github.com/git/git/blob/master/README.md
+```
+
+### Internal Working
+
+1. DNS Lookup
+2. Find Server IP
+3. Establish TCP Connection
+4. Send HTTP GET Request
+5. Receive File Data
+6. Write Data to Disk
+
+---
+
+## Test Reachability & Latency
+
+`ping` sends ICMP Echo Request packets to a target host and waits for Echo Reply packets.
+
+It tells you:
+
+- Whether the host is reachable.
+- Round-trip latency.
+- Packet loss.
+
+### Ping Continuously
+
+```bash
+ping google.com
+```
+
+Stop with **Ctrl + C**.
+
+![Ping Output](Screenshot%20From%202026-07-26%2009-11-00.png)
+
+### Understanding the Output
+
+| Field | Meaning |
+|------|---------|
+| `icmp_seq` | Sequence number of the packet |
+| `ttl=116` | Time To Live remaining when the packet arrived |
+| `time=9.13 ms` | Round-trip latency |
+| `0% packet loss` | Every packet received a reply |
+| `rtt min/avg/max/mdev` | Minimum, average, maximum, and deviation of round-trip time |
+| `64 bytes` | Size of the reply packet |
+
+### Send Only 5 Packets
+
+```bash
+ping -c 5 google.com
+```
+
+### Wait 2 Seconds Between Packets
+
+```bash
+ping -i 2 google.com
+```
+
+---
+
+## Show & Configure Network Interfaces
+
+`ifconfig` displays and configures network interfaces, including IP addresses, MAC addresses, MTU, and network statistics.
+
+### Show Active Interfaces
+
+```bash
+ifconfig
+```
+
+![Ifconfig Output](Screenshot%20From%202026-07-26%2009-13-33.png)
+
+### Reading the Output
+
+```text
+wlp4s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST> mtu 1500
+inet 192.168.1.5 netmask 255.255.255.0 broadcast 192.168.1.255
+ether e8:d0:fc:8c:e3:ff
+```
+
+| Field | Meaning |
+|------|---------|
+| `wlp4s0` | Wi-Fi interface |
+| `inet` | IPv4 address |
+| `ether` | MAC address |
+| `RUNNING` | Interface is connected |
+| `RX packets` | Packets received |
+| `TX packets` | Packets transmitted |
+| `MTU` | Maximum Transmission Unit |
+
+### Other Interfaces
+
+- **lo** — Loopback interface (`127.0.0.1`)
+- **docker0 / br-xxxxxx** — Docker virtual bridge
+- **enp3s0** — Wired Ethernet interface
+
+### Show All Interfaces
+
+```bash
+ifconfig -a
+```
+
+### Show a Specific Interface
+
+```bash
+ifconfig wlp4s0
+```
+
+![Specific Interface](Screenshot%20From%202026-07-26%2009-13-45.png)
+
+### Disable an Interface
+
+```bash
+sudo ifconfig wlp4s0 down
+```
+
+### Enable an Interface
+
+```bash
+sudo ifconfig wlp4s0 up
+```
+
+---
+
+## Secure Remote Login (SSH)
+
+`ssh` (Secure Shell) creates an encrypted connection to a remote machine, allowing you to execute commands or access a terminal remotely.
+
+### Connect to a Remote Machine
+
+```bash
+ssh username@192.168.1.10
+```
+
+### Run a Single Remote Command
+
+```bash
+ssh user@host "df -h"
+```
+
+### Check SSH Server Status
+
+```bash
+sudo systemctl status ssh
+```
+
+![SSH Status](Screenshot%20From%202026-07-26%2009-15-06.png)
+
+### Enable SSH Server
+
+```bash
+sudo systemctl enable --now ssh
+```
+
+### Install SSH Server
+
+```bash
+sudo apt install openssh-server -y
+```
+
+### What Happens Internally?
+
+1. DNS resolves the hostname.
+2. TCP connection is established on port **22**.
+3. SSH key exchange occurs.
+4. User authentication.
+5. Encrypted terminal session begins.
+
+---
+
+## curl (Client URL)
+
+`curl` is a command-line tool used to transfer data to or from a server using many protocols, including:
+
+- HTTP
+- HTTPS
+- FTP
+- SFTP
+- SMTP
+- IMAP
+- LDAP
+- And many more
+
+### Why Use curl?
+
+Suppose your Express backend is running at:
+
+```text
+http://localhost:3000
+```
+
+Instead of opening a browser, you can test it directly.
+
+```bash
+curl http://localhost:3000
+```
+
+### Internal Working
+
+1. DNS Lookup
+2. Get Server IP Address
+3. Establish TCP Connection
+4. Perform TLS Handshake (HTTPS)
+5. Send HTTP GET Request
+6. Receive HTTP Response
+7. Display Response
+
+---
 
 ## nslookup (Name Server Lookup)
--Its purpose is to query DNS servers and resolve domain names into IP addresses (and vice versa for reverse lookups).
 
--Why do we use nslookup
-    -Humans remember names:
-    -google.com
-    -Computers communicate using IP addresses:
-    -142.250.x.x
-    -nslookup asks a DNS server:
-    -"What IP address belongs to this domain?"
--Internal working
-    -nslookup google.com
-    -DNS Query
-    -Configured DNS Server
-    -Search DNS Records
-    -Return IP Address
-    -Display Result
--nslookup google.com
-    -Meaning:
-    -Server → DNS server that answered your query.
-    -Address → The DNS server's IP address.
-    -Name → Domain name you looked up.
-    -Address → IP address of that domain.
-![alt text](nslookup.png)
+`nslookup` queries DNS servers and resolves domain names into IP addresses (and vice versa).
+
+### Why Use nslookup?
+
+Humans remember domain names such as:
+
+```text
+google.com
+```
+
+Computers communicate using IP addresses such as:
+
+```text
+142.250.x.x
+```
+
+`nslookup` asks a DNS server:
+
+> "What IP address belongs to this domain?"
+
+### Internal Working
+
+1. Send DNS Query
+2. Contact Configured DNS Server
+3. Search DNS Records
+4. Return IP Address
+5. Display the Result
+
+### Example
+
+```bash
+nslookup google.com
+```
+
+### Output Meaning
+
+| Field | Meaning |
+|------|---------|
+| `Server` | DNS server that answered the query |
+| `Address` | IP address of the DNS server |
+| `Name` | Domain name searched |
+| `Address` | IP address of the domain |
+
+![nslookup Output](nslookup.png)
